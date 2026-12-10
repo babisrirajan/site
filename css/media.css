@@ -324,6 +324,17 @@ body.page-media .nav-toggle:hover {
   overflow: visible;
 }
 
+/* Reel used to bleed to the viewport edge. Shift the collage left and hold the right side in. */
+@media (min-width: 901px) {
+  .media-section--dance {
+    padding-right: clamp(7.25rem, 8vw, 8.5rem);
+  }
+
+  .media-dance-grid {
+    transform: translateX(clamp(-2.75rem, -2.4vw, -1.5rem));
+  }
+}
+
 .media-dance-cell {
   margin: 0;
   position: relative;
@@ -390,10 +401,19 @@ body.page-media .nav-toggle:hover {
 }
 
 .media-dance-cell--wide img {
-  /* Force a right-side crop by zooming in, then anchoring to the right */
-  object-position: 100% center;
-  transform: scale(1.2);
-  transform-origin: 100% center;
+  object-fit: cover;
+  object-position: center center;
+}
+
+@media (min-width: 901px) {
+  .media-dance-cell--wide img {
+    /* Sit beside the reel, zoomed just enough to trim the empty stage */
+    width: 62%;
+    object-fit: cover;
+    object-position: center 66%;
+    transform: scale(1.12);
+    transform-origin: center 66%;
+  }
 }
 
 /* Reel: inner cream gutter (padding) same width token as column-gap; same fill as body/grid */
