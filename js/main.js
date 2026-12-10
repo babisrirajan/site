@@ -434,9 +434,9 @@
   var btn = document.querySelector("[data-resume-download]");
   if (!btn) return;
 
-  var src = btn.getAttribute("data-resume-src") || "ResumeNEW_merged.pdf";
+  var src = btn.getAttribute("data-resume-src") || "Babitha-Srirajan-Headshot-and-Resume.pdf";
   var filename =
-    btn.getAttribute("data-resume-filename") || "Babitha Srirajan Resume.pdf";
+    btn.getAttribute("data-resume-filename") || "Babitha Srirajan Headshot and Resume.pdf";
 
   btn.addEventListener("click", function () {
     fetch(src)
